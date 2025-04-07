@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox fx:id="mainVbox" spacing="0" stylesheets="@MainWindow.css" prefWidth="740" prefHeight="680" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/10.0.2-internal" fx:controller="app.MainWindow">
+    <VBox >
+    <Label text="Crossy road"/>
+    </VBox>
+    <VBox>
+    <Pane fx:id="pane" prefHeight="640" prefWidth="740" style="-fx-background-color: blue" />
+    </VBox>
+</VBox>
+
+<!-- <Pane fx:id="pane" prefHeight="712" prefWidth="726" style="-fx-background-color: blue" stylesheets="@MainWindow.css" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/10.0.2-internal" fx:controller="app.MainWindow" /> -->
