@@ -4,7 +4,7 @@ import java.util.ArrayList;
 
 public class World {
     World instance;
-    ArrayList<row> gameRow = new ArrayList<>();
+    ArrayList<Row> gameRow = new ArrayList<>();
 
     private World(){}
 
