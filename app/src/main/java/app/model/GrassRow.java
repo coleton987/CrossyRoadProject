@@ -1,7 +1,19 @@
 package app.model;
 
 public class GrassRow extends Row{
-    int[] bushProbability = {50,45,40,35,30,35,40,45,50};
+    private int[] bushProbability = {50,45,40,35,30,35,40,45,50};
+    
+
+    
+
+    public GrassRow(int y){
+        this.y = y;
+        height = 80;
+
+    }
+
+    
+
     
     
 }
