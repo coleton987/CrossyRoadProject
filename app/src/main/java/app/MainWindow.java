@@ -31,23 +31,20 @@ public class MainWindow implements Update{
     Boolean working = false;
     
     public void initialize(){
+        // make pane
         World.getInstance().setView(this);
         
         pane.getChildren().add(gamePane);
         pane.setFocusTraversable(true);
         pane.setOnKeyPressed( e -> handleButtonPress(e));
+        // render the board
         update();
-        
-        
-        
-        
-        
-        
     }
 
     public void update(){
         World w = World.getInstance();
         gamePane.getChildren().clear();
+        // make a rectangle for each row there is
         for (Row row: w.getGameRow()) {
             
             for (int col = 0; col < 9; col++) {
@@ -56,6 +53,7 @@ public class MainWindow implements Update{
                 rectangle.setHeight(row.getHeight());
                 rectangle.setX(col * 74 + 20);
                 rectangle.setY(row.getY());
+                // make it a tile image or a bush image depending on which one it is
                 Image image = new Image("/green.png");
                 ImagePattern tile = new ImagePattern(image);
                 image = new Image("/green.png");
@@ -63,10 +61,9 @@ public class MainWindow implements Update{
                 
                 rectangle.setFill(tile);
                 gamePane.getChildren().add(rectangle);
-                
             }
-            
         }
+        // make the chicken and place it in the right place
         Image image = new Image(getClass().getResourceAsStream("/Chicken.png"));
         ImageView chickenJockey = new ImageView(image);
         chickenJockey.setLayoutX(w.getChickenJockey().getX());
@@ -78,6 +75,7 @@ public class MainWindow implements Update{
 private void handleButtonPress(KeyEvent e) {
     World w = World.getInstance();
     
+    // on keyboard press check if WASD was pressed and if so set move appropriately
     if (working == false){
         working = true;
         final String move;
@@ -98,20 +96,17 @@ private void handleButtonPress(KeyEvent e) {
         }else {
             move = null;
         }
-        
         System.out.println(w.getChickenJockey().getY());
         
         final String finalMove = move;
-        
+        // make the animation of the chicken moving based on what button was pressed
         timeline.getKeyFrames().clear();
         timeline.getKeyFrames().add(new KeyFrame(Duration.millis(100),
             event -> w.moveChicken(e, finalMove)));
         e.consume();
         timeline.setCycleCount(5);
         timeline.play();
-        timeline.setOnFinished(event -> working = false);
-        
-        
+        timeline.setOnFinished(event -> working = false); 
     }
 }
         

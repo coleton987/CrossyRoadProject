@@ -16,6 +16,7 @@ public class World {
 
     private World(){
 
+        // make 9 grass rows with the first one's height set to 0
         for (int i = 0; i < 9; i++) {
             gameRow.add(new GrassRow((i-1) * 74 + 20));
         }
@@ -35,6 +36,9 @@ public class World {
         }else if (move.equals("right")){
             chickenJockey.setX(chickenJockey.getX() + 14.8);
         }else if (move.equals("mapUp")){
+            // for map up it moves each square down so it looks like the chiken is going up but it is not
+            // the first square instead of moveing gets bigger slowly
+            // the last square matches that in getting smaller till it reaches zero
             gameRow.get(0).setHeight(gameRow.get(0).getHeight() + 16);
             gameRow.get(0).setY(4);
             gameRow.get(8).setHeight(gameRow.get(8).getHeight() - 16);
@@ -42,6 +46,7 @@ public class World {
             for (Row row : gameRow) {
                 row.setY(row.getY() + 14.8);
             }
+            // when the last square's height is 0 then it removes the row and makes a new one at the top
             if (gameRow.get(8).getHeight() == 0){
                 gameRow.remove(8);
                 gameRow.addFirst(new GrassRow(0));
