@@ -57,8 +57,11 @@ public class MainWindow implements Update{
                 rectangle.setX(col * 74 + 20);
                 rectangle.setY(row.getY());
                 Image image = new Image("/green.png");
-                ImagePattern imagePattern = new ImagePattern(image);
-                rectangle.setFill(imagePattern);
+                ImagePattern tile = new ImagePattern(image);
+                image = new Image("/green.png");
+                ImagePattern bush = new ImagePattern(image);
+                
+                rectangle.setFill(tile);
                 gamePane.getChildren().add(rectangle);
                 
             }
