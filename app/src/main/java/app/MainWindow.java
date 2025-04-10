@@ -54,9 +54,9 @@ public class MainWindow implements Update{
                 rectangle.setX(col * 74 + 20);
                 rectangle.setY(row.getY());
                 // make it a tile image or a bush image depending on which one it is
-                Image image = new Image("/green.png");
+                Image image = new Image("/Images/green.png");
                 ImagePattern tile = new ImagePattern(image);
-                image = new Image("/green.png");
+                image = new Image("/Images/green.png");
                 ImagePattern bush = new ImagePattern(image);
                 
                 rectangle.setFill(tile);
@@ -64,7 +64,7 @@ public class MainWindow implements Update{
             }
         }
         // make the chicken and place it in the right place
-        Image image = new Image(getClass().getResourceAsStream("/Chicken.png"));
+        Image image = new Image(getClass().getResourceAsStream("/Images/Chicken.png"));
         ImageView chickenJockey = new ImageView(image);
         chickenJockey.setLayoutX(w.getChickenJockey().getX());
         chickenJockey.setLayoutY(w.getChickenJockey().getY());

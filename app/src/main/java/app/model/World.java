@@ -77,6 +77,4 @@ public class World {
     public ArrayList<Row> getGameRow() {
         return gameRow;
     }
-    
-
 }
