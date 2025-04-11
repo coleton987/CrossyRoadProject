@@ -6,8 +6,16 @@
 
 <VBox fx:id="mainVbox" spacing="0" stylesheets="@MainWindow.css" prefWidth="740" prefHeight="680" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/10.0.2-internal" fx:controller="app.MainWindow">
     <VBox >
-    <Label text="Crossy road"/>
+        <Label text="Crossy road"/>
     </VBox>
+
+      <ImageView >
+        <image>
+            <Image = "/Images/Title.jpg" />
+        </image>
+    </ImageView>
+
+
     <VBox>
     <Pane fx:id="pane" prefHeight="640" prefWidth="740" style="-fx-background-color: blue" />
     </VBox>
