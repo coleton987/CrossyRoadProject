@@ -54,10 +54,10 @@ public class MainWindow implements Update{
                 rectangle.setX(col * 74 + 20);
                 rectangle.setY(row.getY());
                 // make it a tile image or a bush image depending on which one it is
-                Image image = new Image("/Images/green.png");
+
+                Image image = new Image(row.getImage()[col]);
                 ImagePattern tile = new ImagePattern(image);
-                image = new Image("/Images/green.png");
-                ImagePattern bush = new ImagePattern(image);
+                
                 
                 rectangle.setFill(tile);
                 gamePane.getChildren().add(rectangle);
