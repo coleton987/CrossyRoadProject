@@ -9,11 +9,11 @@
         <Label text="Crossy road"/>
     </VBox>
 
-      <ImageView >
-        <image>
-            <Image = "/Images/Title.jpg" />
-        </image>
-    </ImageView>
+      <!-- <ImageView fx:id="myImageView"  >
+    <image>
+        <Image url="@Images/Title.jpg" />
+    </image>
+</ImageView> -->
 
 
     <VBox>
