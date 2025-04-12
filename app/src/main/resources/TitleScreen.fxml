@@ -3,27 +3,24 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
-<?import javafx.scene.image.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
 
-<VBox fx:controller="app.TitleScreen" xmlns:fx="http://javafx.com/fxml" 
-      stylesheets="MainWindow.css" fx:id="vBox" spacing="10" 
-      alignment="TOP_CENTER" prefHeight="400" prefWidth="700">
+<VBox fx:controller="app.TitleScreen" xmlns:fx="http://javafx.com/fxml" fx:id="vBox" spacing="10" 
+alignment="TOP_CENTER" prefHeight="400" prefWidth="700"  stylesheets="@MainWindow.css">
 
     <Label text="Crossy Road" style="-fx-font-size: 30px; -fx-font-weight: bold;" />
-    
-    <ImageView >
+
+    <ImageView fitHeight="200" fitWidth="300">
         <image>
-            <Image url="/Images/Title.jpg" />
+            <Image url="@Images/Title.jpg" />
         </image>
     </ImageView>
 
-
     <HBox spacing="10" alignment="CENTER">
-        <Button text="_Start" onAction="#onButtonClicked" mnemonicParsing="true" />
+        <Button text="Start" onAction="#onButtonClicked" />
     </HBox>
-        
+
 </VBox>
