@@ -2,7 +2,7 @@ package app;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
-import javafx.scene.paint.Color;
+
 import javafx.stage.Stage;
 
 
@@ -11,7 +11,7 @@ public class GUIApplication extends Application{
     @Override
     public void start(Stage stage) throws Exception {
         
-        var loader = new FXMLLoader(getClass().getResource("/MainWindow.fxml"));
+        var loader = new FXMLLoader(getClass().getResource("/TitleScreen.fxml"));
         var scene = new Scene(loader.load());
         
         stage.setScene(scene);

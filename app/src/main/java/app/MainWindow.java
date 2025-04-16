@@ -49,7 +49,7 @@ public class MainWindow implements Update{
             
             for (int col = 0; col < 9; col++) {
                 Rectangle rectangle = new Rectangle();
-                rectangle.setWidth(80);
+                rectangle.setWidth(75);
                 rectangle.setHeight(row.getHeight());
                 rectangle.setX(col * 74 + 20);
                 rectangle.setY(row.getY());
@@ -81,22 +81,24 @@ private void handleButtonPress(KeyEvent e) {
         final String move;
         
         if (e.getCode() == KeyCode.W) {
-            if (w.getChickenJockey().getY() < 400){
+            if (w.getChickenJockey().getY() < 400 && !w.isbush(w.getChickenJockey().getXCords(), w.getChickenJockey().getYCords() - 1)){
                 move = "mapUp";  
-            }else {
+            }else if ( !w.isbush(w.getChickenJockey().getXCords(), w.getChickenJockey().getYCords() - 1)){
                 move = "chickenUp";
+            } else {
+                move = null;
             }
             
-        } else if (e.getCode() == KeyCode.A && w.getChickenJockey().getX() > 74) {
+        } else if (e.getCode() == KeyCode.A && w.getChickenJockey().getX() > 74 && !w.isbush(w.getChickenJockey().getXCords() -1, w.getChickenJockey().getYCords())) {
             move = "left";
-        } else if (e.getCode() == KeyCode.D && w.getChickenJockey().getX() < 600) {
+        } else if (e.getCode() == KeyCode.D && w.getChickenJockey().getX() < 600 && !w.isbush(w.getChickenJockey().getXCords() + 1 , w.getChickenJockey().getYCords())) {
             move = "right";
-        }else if (e.getCode() == KeyCode.S && w.getChickenJockey().getY() < 540) {
+        }else if (e.getCode() == KeyCode.S && w.getChickenJockey().getY() < 540 && !w.isbush(w.getChickenJockey().getXCords(), w.getChickenJockey().getYCords() + 1)) {
             move = "down";
         }else {
             move = null;
         }
-        System.out.println(w.getChickenJockey().getY());
+        
         
         final String finalMove = move;
         // make the animation of the chicken moving based on what button was pressed
