@@ -3,7 +3,7 @@ package app.model;
 import java.util.Random;
 
 public class GrassRow extends Row{
-    private double[] bushProbability = {.70,.50,.30,.10,.05,.10,.30,.50,.70};
+    private double[] bushProbability = {.50,.30,.10,.07,.05,.07,.10,.30,.50};
     
     
 
@@ -13,7 +13,7 @@ public class GrassRow extends Row{
 
     public GrassRow(int y){
         this.y = y;
-        height = 80;
+        height = 75;
         int bushes = 9;
         while (bushes > 5){
             
@@ -24,6 +24,8 @@ public class GrassRow extends Row{
                     
                 }
                 else {
+                    // if you change this image name make sure you change it in the 
+                    // World isbush() function on line 51
                     this.image[i] = "/Images/bush.png";
                     bushes++;
                 }
