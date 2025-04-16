@@ -4,16 +4,18 @@
 <?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
 
-<VBox fx:id="mainVbox" spacing="0" stylesheets="@MainWindow.css" prefWidth="740" prefHeight="680" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/10.0.2-internal" fx:controller="app.MainWindow">
-    <VBox >
+<VBox fx:id="mainVbox" spacing="0" stylesheets="@MainWindow.css" prefWidth="740" prefHeight="700" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/10.0.2-internal" fx:controller="app.MainWindow">
+    <!-- <VBox >
         <Label text="Crossy road"/>
-    </VBox>
+    </VBox> -->
 
-      <!-- <ImageView fx:id="myImageView"  >
-    <image>
-        <Image url="@Images/Title.jpg" />
-    </image>
-</ImageView> -->
+    <VBox alignment="CENTER">
+        <ImageView fitHeight="60" fitWidth="80" fx:id="myImageView">
+            <image>
+                <Image url="@Images/Title.jpg" />
+            </image>
+        </ImageView>
+    </VBox>
 
 
     <VBox>

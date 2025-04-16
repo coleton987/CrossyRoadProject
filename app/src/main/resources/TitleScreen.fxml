@@ -9,7 +9,7 @@
 <?import javafx.scene.layout.VBox?>
 
 <VBox fx:controller="app.TitleScreen" xmlns:fx="http://javafx.com/fxml" fx:id="vBox" spacing="10" 
-alignment="TOP_CENTER" prefHeight="400" prefWidth="700"  stylesheets="@MainWindow.css">
+alignment="TOP_CENTER" prefHeight="400" prefWidth="500"  stylesheets="@MainWindow.css">
 
     <Label text="Crossy Road" style="-fx-font-size: 30px; -fx-font-weight: bold;" />
 
