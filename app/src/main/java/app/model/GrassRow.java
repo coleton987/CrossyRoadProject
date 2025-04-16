@@ -20,7 +20,7 @@ public class GrassRow extends Row{
             bushes = 0;
             for (int i = 0; i < 9; i++) {
                 if (random.nextDouble() > bushProbability[i]){
-                    this.image[i] = "/Images/green.png";
+                    this.image[i] = "/Images/Grass.png";
                     
                 }
                 else {

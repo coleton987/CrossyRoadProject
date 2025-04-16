@@ -17,7 +17,7 @@ public class TitleScreen {
     @FXML
     void onButtonClicked(ActionEvent event) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("MainWindow.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/MainWindow.fxml"));
             Parent gameRoot = loader.load();
 
             Stage stage = (Stage) vBox.getScene().getWindow();
