@@ -15,10 +15,14 @@ public class World {
     
 
     private World(){
+        boolean start = false;
 
         // make 9 grass rows with the first one's height set to 0
         for (int i = 0; i < 9; i++) {
-            gameRow.add(new GrassRow((i-1) * 74 + 20));
+            if (i == 5){
+                start = true;
+            }
+            addNewGameRow(i, start);
         }
         gameRow.get(0).setHeight(0);
         gameRow.get(0).setY(20);
@@ -67,14 +71,64 @@ public class World {
 
         for (Row row : gameRow) {
             row.setY(row.getY() + 14.8);
+            if (row instanceof RoadRow){
+                RoadRow roadRow = (RoadRow)row;
+                for (Car car : roadRow.getCars()) {
+                    car.setY(car.getY() + 14.8);
+                }
+            }
         }
         // when the last square's height is 0 then it removes the row and makes a new one at the top
         if (gameRow.get(8).getHeight() == 0){
             gameRow.remove(8);
-            gameRow.addFirst(new GrassRow(0));
+            addNewGameRow(0, false);
             gameRow.get(0).setHeight(0);
         }
     }
+
+    public void moveObjects(){
+        
+        for (Row row : gameRow) {
+            if (row instanceof RoadRow && row != gameRow.get(0)){
+                
+                RoadRow roadRow = (RoadRow)row;
+                
+                if (Math.random() < .02 ){
+                    roadRow.setCars(new Car(roadRow.getCarDirection(), roadRow.getCarSpeed(), (int)roadRow.getY()));
+                }
+                for (Car car : roadRow.getCars()) {
+                    car.updatePosition();
+                    
+                }
+            }
+        }
+        view.update();
+    }
+
+    private void addNewGameRow(int height, boolean start){
+        Row row;
+        double randnum;
+        if (start){
+            randnum = 1;
+        } else {
+            randnum = Math.random();
+        }
+        
+        if ( randnum < .6) {
+            
+            row = new RoadRow((height - 1) * 74 + 20);
+        } else {
+            row = new GrassRow((height - 1) * 74 + 20);
+        }
+        if (height == 0){
+            gameRow.addFirst(row);
+        } else {
+            gameRow.add(row);
+        }
+        
+    }
+
+    
 
     public void setView(Update view) {
         this.view = view;

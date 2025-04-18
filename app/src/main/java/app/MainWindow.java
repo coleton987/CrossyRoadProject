@@ -1,8 +1,11 @@
 package app;
 
+import app.model.Car;
+import app.model.RoadRow;
 import app.model.Row;
 import app.model.Update;
 import app.model.World;
+import javafx.animation.Animation;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.fxml.FXML;
@@ -28,16 +31,25 @@ public class MainWindow implements Update{
     
     Pane gamePane = new Pane();
     Timeline timeline = new Timeline();
+    Timeline timelinecars = new Timeline();
     Boolean working = false;
     
     public void initialize(){
         // make pane
         World.getInstance().setView(this);
-        
+        World w = World.getInstance();
         pane.getChildren().add(gamePane);
         pane.setFocusTraversable(true);
         pane.setOnKeyPressed( e -> handleButtonPress(e));
         // render the board
+
+        timelinecars.getKeyFrames().clear();
+        timelinecars.getKeyFrames().add(new KeyFrame(Duration.millis(100),
+            event -> w.moveObjects() ));
+        
+        timelinecars.setCycleCount(Animation.INDEFINITE);
+        timelinecars.play();
+        
         update();
     }
 
@@ -61,6 +73,22 @@ public class MainWindow implements Update{
                 
                 rectangle.setFill(tile);
                 gamePane.getChildren().add(rectangle);
+            }
+            if (row instanceof RoadRow){
+                
+                RoadRow roadRow = (RoadRow)row;
+                for (Car car : roadRow.getCars()) {
+                    Image image = new Image("Images/White-Car.png");
+                    ImagePattern carimage = new ImagePattern(image);
+                    Rectangle rectangle = new Rectangle();
+                    rectangle.setWidth(150);
+                    rectangle.setHeight(150);
+                    rectangle.setLayoutX(car.getX());
+                    rectangle.setLayoutY(car.getY());
+                    rectangle.setRotate((roadRow.getCarDirection() == 0) ? 90: -90);
+                    rectangle.setFill(carimage);
+                    gamePane.getChildren().add(rectangle);
+                }
             }
         }
         // make the chicken and place it in the right place

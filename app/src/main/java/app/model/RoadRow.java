@@ -1,23 +1,55 @@
 package app.model;
 
+import java.util.ArrayList;
 import java.util.Random;
 
 public class RoadRow extends Row{
-    int carDirection;
-    int carSpeed;
-    int newCarChance;
+    private int carDirection;
+    private int carSpeed;
+    private double newCarChance;
+    private ArrayList<Car> cars = new ArrayList<>();
+    
+
     Random random = new Random();
 
-    public RoadRow(){
+    public RoadRow(int y){
         // makes cardirection either left or right
         carDirection = random.nextInt(2) * 180;
         // makes random speed will need to be configured
-        carSpeed = random.nextInt(10) + 1;
+        carSpeed = random.nextInt(7) + 4;
         // Chance of a new car every couple seconds
-        newCarChance = (int)(Math.random() * (.7 - .3 + 1) + .3);
+        newCarChance = (Math.random() * (.7 - .3) + .3);
+
+        this.y = y;
+        this.height = 75;
+        
         System.out.println(newCarChance);
         for (int i=0; i< 9; i++) {
-            this.image[i] = "/Images/Grass.jpg";
+            this.image[i] = "/Images/Road.png";
         }
     }
+
+    public double getNewCarChance() {
+        return newCarChance;
+    }
+
+    public void setNewCarChance(int newCarChance) {
+        this.newCarChance = newCarChance;
+    }
+
+    public  ArrayList<Car> getCars() {
+        return cars;
+    }
+
+    public void setCars(Car car) {
+        this.cars.add(car);
+    }
+    public int getCarDirection() {
+        return carDirection;
+    }
+
+    public int getCarSpeed() {
+        return carSpeed;
+    }
+
 }
