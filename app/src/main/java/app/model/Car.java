@@ -6,25 +6,23 @@ public class Car {
     private double y;
     private double x;
 
-
-    public Car(int carDirection, int carSpeed, double y){
+    public Car(int carDirection, int carSpeed, double y) {
         this.carDirection = carDirection;
         this.carSpeed = carSpeed;
         this.y = y - 35;
-        if (carDirection == 0){
+        if (carDirection == 0) {
             x = 0;
-        } else{
+        } else {
             x = 600;
         }
     }
 
-    public void updatePosition(){
-        
+    public void updatePosition() {
+
         x += Math.round(carSpeed * Math.cos(carDirection * Math.PI / 180.0));
-        
+
     }
 
-    
     public double getY() {
         return y;
     }
@@ -32,7 +30,6 @@ public class Car {
     public void setY(double y) {
         this.y = y;
     }
-
 
     public double getX() {
         return x;

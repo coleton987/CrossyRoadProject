@@ -149,5 +149,4 @@ public class MainWindow implements Update {
             timeline.setOnFinished(event -> working = false);
         }
     }
-
 }
