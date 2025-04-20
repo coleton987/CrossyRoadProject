@@ -110,7 +110,7 @@ public class World {
         view.update();
     }
 
-    private void addNewGameRow(int height, boolean start) {
+    public void addNewGameRow(int height, boolean start) {
         Row row;
         double randnum;
         if (start) {
