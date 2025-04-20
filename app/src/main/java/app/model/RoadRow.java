@@ -52,4 +52,12 @@ public class RoadRow extends Row {
         return carSpeed;
     }
 
+    public void setCarDirection(int carDirection) {
+        this.carDirection = carDirection;
+    }
+
+    public void setCarSpeed(int carSpeed) {
+        this.carSpeed = carSpeed;
+    }
+
 }

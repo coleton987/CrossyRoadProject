@@ -4,6 +4,9 @@
 package app;
 
 import org.junit.jupiter.api.Test;
+
+import app.model.Chicken;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class AppTest {
