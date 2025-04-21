@@ -39,6 +39,10 @@ public class World {
         return instance;
     }
 
+    public void reset(){
+        instance = new World();
+    }
+
     public void moveChicken(String move) {
         if (move == null) {
         } else if (move.equals("left")) {
