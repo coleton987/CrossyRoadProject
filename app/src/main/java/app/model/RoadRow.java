@@ -41,7 +41,7 @@ public class RoadRow extends Row {
     }
 
     public void setCars(Car car) {
-        this.cars.add(car);
+        this.cars.addFirst(car);
     }
 
     public int getCarDirection() {

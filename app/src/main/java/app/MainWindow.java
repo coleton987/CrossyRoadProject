@@ -8,6 +8,7 @@ import app.model.World;
 import javafx.animation.Animation;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
@@ -36,6 +37,7 @@ public class MainWindow implements Update {
     Timeline timeline = new Timeline();
     Timeline timelinecars = new Timeline();
     Boolean working = false;
+    boolean pauseAction = true;
 
     public void initialize() {
         // make pane
@@ -61,7 +63,7 @@ public class MainWindow implements Update {
     public void update() {
         World w = World.getInstance();
         gamePane.getChildren().clear();
-
+    
         scoreLabel.setText("Score " + w.getScore());
 
         // make a rectangle for each row there is
@@ -88,13 +90,23 @@ public class MainWindow implements Update {
                     Image image = new Image("Images/White-Car.png");
                     ImagePattern carimage = new ImagePattern(image);
                     Rectangle rectangle = new Rectangle();
-                    rectangle.setWidth(150);
-                    rectangle.setHeight(150);
-                    rectangle.setLayoutX(car.getX());
-                    rectangle.setLayoutY(car.getY());
+                    rectangle.setWidth(40);
+                    rectangle.setHeight(90);
+                    rectangle.setLayoutX(car.getX()+55);
+                    rectangle.setLayoutY(car.getY()+30);
                     rectangle.setRotate((roadRow.getCarDirection() == 0) ? 90 : -90);
-                    rectangle.setFill(carimage);
+                    
+                    
                     gamePane.getChildren().add(rectangle);
+                    Rectangle rectangle2 = new Rectangle();
+                    rectangle2.setWidth(150);
+                    rectangle2.setHeight(150);
+                    rectangle2.setLayoutX(car.getX());
+                    rectangle2.setLayoutY(car.getY());
+                    rectangle2.setRotate((roadRow.getCarDirection() == 0) ? 90 : -90);
+                    
+                    rectangle2.setFill(carimage);
+                    gamePane.getChildren().add(rectangle2);
                 }
             }
         }
@@ -104,12 +116,14 @@ public class MainWindow implements Update {
         chickenJockey.setLayoutX(w.getChickenJockey().getX());
         chickenJockey.setLayoutY(w.getChickenJockey().getY());
         gamePane.getChildren().add(chickenJockey);
+        
     }
 
     @FXML
     private void handleButtonPress(KeyEvent e) {
         World w = World.getInstance();
-
+        
+        if (pauseAction){
         // on keyboard press check if WASD was pressed and if so set move appropriately
         if (working == false) {
             working = true;
@@ -148,5 +162,21 @@ public class MainWindow implements Update {
             timeline.play();
             timeline.setOnFinished(event -> working = false);
         }
+        }
+    }
+    
+
+    @FXML
+    private void onPause(ActionEvent e) {
+        if (pauseAction) {
+            timelinecars.pause(); // Pause the car movement timeline
+            pauseAction = false;
+        } else {
+            timelinecars.play(); // Resume the car movement timeline
+            pauseAction = true;
+        }
+
+        // Ensure the pane retains focus for key events
+        gamePane.requestFocus();
     }
 }

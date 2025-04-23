@@ -28,18 +28,10 @@
                         style="-fx-font-size: 18px; -fx-text-fill: black; -fx-font-weight: bold;" />
             </HBox>
             
-            <!-- Future features -->
-            <VBox spacing="10" style="-fx-padding: 10;">
-                <!-- Example of how to add future features -->
-                <Label text="Lives: 3" style="-fx-font-size: 16px; -fx-text-fill: white;" />
-                <Label text="Level: 1" style="-fx-font-size: 16px; -fx-text-fill: white;" />
-                <!-- Future featues -->
-            </VBox>
-            
             
             <VBox spacing="10" alignment="CENTER">
                 <!-- Pause Button -->
-                <Button text="Pause" style="-fx-font-size: 14px; -fx-min-width: 100px;" />
+                <Button text="Pause" onAction="#onPause" style="-fx-font-size: 14px; -fx-min-width: 100px;" />
             </VBox>
 
              <VBox spacing="10" alignment="CENTER">

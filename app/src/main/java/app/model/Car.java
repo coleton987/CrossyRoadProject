@@ -13,14 +13,14 @@ public class Car {
         if (carDirection == 0) {
             x = 0;
         } else {
-            x = 600;
+            x = 540;
         }
     }
 
     public void updatePosition() {
 
         x += Math.round(carSpeed * Math.cos(carDirection * Math.PI / 180.0));
-
+        
     }
 
     public double getY() {

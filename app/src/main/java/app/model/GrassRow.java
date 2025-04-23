@@ -8,6 +8,9 @@ public class GrassRow extends Row{
     
 
 
+    
+
+
     Random random = new Random();
     
 
@@ -40,5 +43,7 @@ public class GrassRow extends Row{
     
 
     
-    
+    public void setMiddleBushProbability(double bushProbability) {
+        this.bushProbability[4] = bushProbability;
+    }
 }

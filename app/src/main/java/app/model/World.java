@@ -101,13 +101,32 @@ public class World {
             if (row instanceof RoadRow && row != gameRow.get(0)) {
 
                 RoadRow roadRow = (RoadRow) row;
-
-                if (Math.random() < .02) {
-                    roadRow.setCars(new Car(roadRow.getCarDirection(), roadRow.getCarSpeed(), (int) roadRow.getY()));
+                double firstCarX = 250;
+                boolean newCarBoolean = true;
+                if (roadRow.getCars().size() > 0 ){
+                    firstCarX = roadRow.getCars().get(0).getX();
+                    if ((roadRow.getCarDirection() == 0 & firstCarX < 170) || (roadRow.getCarDirection() == 180 & firstCarX > 400)){
+                        newCarBoolean = false;
+                    }
                 }
+                
+                if (Math.random() < .05  & newCarBoolean) {
+                    
+                    
+                    roadRow.setCars(new Car(roadRow.getCarDirection(), roadRow.getCarSpeed(), (int) roadRow.getY()));
+                    view.update();
+                }
+                
                 for (Car car : roadRow.getCars()) {
                     car.updatePosition();
-
+                }
+                int i = 0;
+                while (i < roadRow.getCars().size()){
+                    if (roadRow.getCars().get(i).getX() < 0  || roadRow.getCars().get(i).getX() > 540){
+                        roadRow.getCars().remove(roadRow.getCars().get(i));   
+                    } else{
+                        i++;
+                    }
                 }
             }
         }
@@ -117,8 +136,10 @@ public class World {
     public void addNewGameRow(int height, boolean start) {
         Row row;
         double randnum;
+        double middleNum = .05;
         if (start) {
             randnum = 1;
+            middleNum = 0;
         } else {
             randnum = Math.random();
         }
@@ -127,7 +148,10 @@ public class World {
 
             row = new RoadRow((height - 1) * 74 + 20);
         } else {
-            row = new GrassRow((height - 1) * 74 + 20);
+            GrassRow grassRow = new GrassRow((height - 1) * 74 + 20);
+
+            grassRow.setMiddleBushProbability(middleNum);
+            row = grassRow;
         }
         if (height == 0) {
             gameRow.addFirst(row);
