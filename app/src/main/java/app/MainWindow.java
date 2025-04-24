@@ -89,33 +89,37 @@ public class MainWindow implements Update {
                 for (Car car : roadRow.getCars()) {
                     Image image = new Image("Images/White-Car.png");
                     ImagePattern carimage = new ImagePattern(image);
+                    
+                    
+
                     Rectangle rectangle = new Rectangle();
-                    rectangle.setWidth(40);
-                    rectangle.setHeight(90);
-                    rectangle.setLayoutX(car.getX()+55);
-                    rectangle.setLayoutY(car.getY()+30);
+                    rectangle.setWidth(150);
+                    rectangle.setHeight(150);
+                    rectangle.setLayoutX(car.getX());
+                    rectangle.setLayoutY(car.getY());
                     rectangle.setRotate((roadRow.getCarDirection() == 0) ? 90 : -90);
                     
-                    
+                    rectangle.setFill(carimage);
                     gamePane.getChildren().add(rectangle);
-                    Rectangle rectangle2 = new Rectangle();
-                    rectangle2.setWidth(150);
-                    rectangle2.setHeight(150);
-                    rectangle2.setLayoutX(car.getX());
-                    rectangle2.setLayoutY(car.getY());
-                    rectangle2.setRotate((roadRow.getCarDirection() == 0) ? 90 : -90);
-                    
-                    rectangle2.setFill(carimage);
-                    gamePane.getChildren().add(rectangle2);
                 }
             }
         }
         // make the chicken and place it in the right place
-        Image image = new Image(getClass().getResourceAsStream("/Images/Chicken.png"));
+        if (w.getChickenJockey().getImg() == "/Images/bush.png"){
+            w.getChickenJockey().setImg("/Images/Chicken.png");
+            timelinecars.pause();
+            timeline.pause();
+        }
+
+
+
+        Image image = new Image(getClass().getResourceAsStream(w.getChickenJockey().getImg()));
         ImageView chickenJockey = new ImageView(image);
         chickenJockey.setLayoutX(w.getChickenJockey().getX());
         chickenJockey.setLayoutY(w.getChickenJockey().getY());
         gamePane.getChildren().add(chickenJockey);
+        
+        
         
     }
 

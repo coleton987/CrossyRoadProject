@@ -56,6 +56,7 @@ public class World {
         } else if (move.equals("down")) {
             chickenJockey.setY(chickenJockey.getY() + 14.8);
         }
+        
         view.update();
     }
 
@@ -119,6 +120,17 @@ public class World {
                 
                 for (Car car : roadRow.getCars()) {
                     car.updatePosition();
+                        
+                            if (car.checkBorder(chickenJockey.getX()+10, chickenJockey.getY()+15) 
+                                || car.checkBorder(chickenJockey.getX()+70, chickenJockey.getY()+65) 
+                                || car.checkBorder(chickenJockey.getX()+70, chickenJockey.getY()+15) 
+                                || car.checkBorder(chickenJockey.getX()+10, chickenJockey.getY()+65)
+                                || car.checkBorder(chickenJockey.getX()+40, chickenJockey.getY()+40)){
+                                chickenJockey.setImg("/Images/bush.png");
+                            }
+                            
+                        
+                    
                 }
                 int i = 0;
                 while (i < roadRow.getCars().size()){

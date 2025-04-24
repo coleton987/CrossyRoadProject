@@ -17,6 +17,14 @@ public class Car {
         }
     }
 
+    public boolean checkBorder(double x,double y){
+        if (this.x + 30 < x & x < this.x + 120 & this.y +55 < y & y < this.y + 95){
+            return true;
+        } else { 
+            return false;
+        }
+    }
+
     public void updatePosition() {
 
         x += Math.round(carSpeed * Math.cos(carDirection * Math.PI / 180.0));

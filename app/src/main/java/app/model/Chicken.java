@@ -3,11 +3,14 @@ package app.model;
 public class Chicken {
     private double x;
     private double y;
+    private String img;
     
 
+    
     public Chicken(){
         this.x = 316;
         this.y = 394;
+        this.img = "/Images/Chicken.png";
     }
 
     public int getXCords(){
@@ -36,4 +39,13 @@ public class Chicken {
     public void setY(double y) {
         this.y = y;
     }
+
+    public String getImg() {
+        return img;
+    }
+
+    public void setImg(String img) {
+        this.img = img;
+    }
+
 }
