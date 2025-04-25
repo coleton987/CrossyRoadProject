@@ -1,5 +1,7 @@
 package app;
 
+import java.io.File;
+
 import app.model.Car;
 import app.model.RoadRow;
 import app.model.Row;
@@ -19,6 +21,8 @@ import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Rectangle;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import java.io.File;
 
 import javafx.util.Duration;
 
@@ -105,11 +109,14 @@ public class MainWindow implements Update {
             }
         }
         // make the chicken and place it in the right place
-        if (w.getChickenJockey().getImg() == "/Images/bush.png"){
-            w.getChickenJockey().setImg("/Images/Chicken.png");
+        if (w.getChickenJockey().getImg() == "/Images/Dead-Chicken.png"){
+            
             timelinecars.pause();
             timeline.pause();
+            pauseAction = false;
         }
+
+
 
 
 
@@ -182,5 +189,37 @@ public class MainWindow implements Update {
 
         // Ensure the pane retains focus for key events
         gamePane.requestFocus();
+    }
+
+    @FXML
+    private void onSave(ActionEvent e) {
+        World w = World.getInstance();
+        ObjectMapper mapper = new ObjectMapper();
+        // To JSON string
+        try{
+        String jsonString = mapper.writeValueAsString(w);
+
+        // To JSON file
+        mapper.writeValue(new File("output.json"), jsonString);
+        } catch (Exception ex) {
+            System.out.println("something went wrong.");
+        }
+    }
+
+    @FXML
+    private void onLoad(ActionEvent e) {
+        ObjectMapper mapper = new ObjectMapper();
+        try {
+            // Load the World instance from the JSON file
+            World loadedWorld = mapper.readValue(new File("output.json"), World.class);
+
+            // Replace the current World instance
+            World.setInstance(loadedWorld);
+
+            // Update the UI to reflect the loaded state
+            update();
+        } catch (Exception ex) {
+            System.out.println("Failed to load the world: " + ex.getMessage());
+        }
     }
 }

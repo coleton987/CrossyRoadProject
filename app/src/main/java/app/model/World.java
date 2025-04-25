@@ -3,25 +3,12 @@ package app.model;
 import java.util.ArrayList;
 
 public class World {
-    private static World instance = new World();
-    ArrayList<Row> gameRow = new ArrayList<>();
-    private Update view;
-    Chicken chickenJockey = new Chicken();
 
-    // SCORE FEATURE
-    // __________________________
-    private int score = 0;
-
-    public int getScore() {
-        return score;
-    }
-
-    public void incrementScore() {
-        score++;
-    }
-    // __________________________
+    
+    private static World instance;
 
     private World() {
+        // Private constructor to enforce singleton
         boolean start = false;
 
         // make 9 grass rows with the first one's height set to 0
@@ -35,11 +22,44 @@ public class World {
         gameRow.get(0).setY(20);
     }
 
+
+
     public static World getInstance() {
+        if (instance == null) {
+            instance = new World();
+        }
         return instance;
     }
 
-    public void reset(){
+    // New method to replace the current instance
+    public static void setInstance(World newInstance) {
+        instance = newInstance;
+    }
+
+    
+    ArrayList<Row> gameRow = new ArrayList<>();
+
+    
+    private Update view;
+
+    
+    Chicken chickenJockey = new Chicken();
+
+    // SCORE FEATURE
+    // __________________________
+    
+    private int score = 0;
+
+    public int getScore() {
+        return score;
+    }
+
+    public void incrementScore() {
+        score++;
+    }
+    // __________________________
+
+    public void reset() {
         instance = new World();
     }
 
@@ -126,7 +146,7 @@ public class World {
                                 || car.checkBorder(chickenJockey.getX()+70, chickenJockey.getY()+15) 
                                 || car.checkBorder(chickenJockey.getX()+10, chickenJockey.getY()+65)
                                 || car.checkBorder(chickenJockey.getX()+40, chickenJockey.getY()+40)){
-                                chickenJockey.setImg("/Images/bush.png");
+                                chickenJockey.setImg("/Images/Dead-Chicken.png");
                             }
                             
                         

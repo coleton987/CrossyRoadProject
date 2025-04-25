@@ -13,7 +13,7 @@ public class GrassRow extends Row{
 
     Random random = new Random();
     
-
+    
     public GrassRow(int y){
         this.y = y;
         height = 75;
