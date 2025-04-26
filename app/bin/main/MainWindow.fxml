@@ -36,7 +36,8 @@
 
              <VBox spacing="10" alignment="CENTER">
                 <!-- Pause Button -->
-                <Button text="Save" style="-fx-font-size: 14px; -fx-min-width: 100px;" />
+                <Button text="Save" onAction="#onSave" style="-fx-font-size: 14px; -fx-min-width: 100px;" />
+                <Button text="Load" onAction="#onLoad" style="-fx-font-size: 14px; -fx-min-width: 100px;" />
             </VBox>
         </VBox>
     </HBox>
