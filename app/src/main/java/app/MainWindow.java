@@ -1,6 +1,8 @@
 package app;
 
 import java.io.File;
+import java.io.FileReader;
+import java.io.IOException;
 
 import app.model.Car;
 import app.model.RoadRow;
@@ -12,6 +14,10 @@ import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -21,9 +27,14 @@ import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Rectangle;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import java.io.File;
+import javafx.stage.Stage;
+import javafx.fxml.FXMLLoader;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+
+
+import org.json.simple.JSONArray;
+import org.json.simple.parser.JSONParser;
 import javafx.util.Duration;
 
 public class MainWindow implements Update {
@@ -113,6 +124,38 @@ public class MainWindow implements Update {
             
             timelinecars.pause();
             timeline.pause();
+
+            Image image = new Image("Images/GameOver.png");
+            ImagePattern carimage = new ImagePattern(image);
+            Rectangle rectangle = new Rectangle();
+            rectangle.setWidth(450);
+            rectangle.setHeight(350);
+            rectangle.setLayoutX(125);
+            rectangle.setLayoutY(125);
+
+                    
+            rectangle.setFill(carimage);
+            gamePane.getChildren().add(rectangle);
+            
+            Button button = new Button();
+            button.setText("Try Again");
+            button.setOnAction(e -> {
+                try {
+                    World.getInstance().reset();
+                    FXMLLoader loader = new FXMLLoader(getClass().getResource("/TitleScreen.fxml"));
+                    Parent gameRoot = loader.load();
+            
+                    Stage stage = (Stage) mainVbox.getScene().getWindow();
+                    stage.setScene(new Scene(gameRoot));
+                    stage.show();
+            
+                } catch (IOException ex) {
+                    ex.printStackTrace();
+                }
+            });
+            button.setLayoutX(320);
+            button.setLayoutY(400);
+            gamePane.getChildren().add(button);
             pauseAction = false;
         }
 
@@ -194,32 +237,15 @@ public class MainWindow implements Update {
     @FXML
     private void onSave(ActionEvent e) {
         World w = World.getInstance();
-        ObjectMapper mapper = new ObjectMapper();
-        // To JSON string
-        try{
-        String jsonString = mapper.writeValueAsString(w);
-
-        // To JSON file
-        mapper.writeValue(new File("output.json"), jsonString);
-        } catch (Exception ex) {
-            System.out.println("something went wrong.");
-        }
+        w.save();
+        
     }
 
     @FXML
     private void onLoad(ActionEvent e) {
-        ObjectMapper mapper = new ObjectMapper();
-        try {
-            // Load the World instance from the JSON file
-            World loadedWorld = mapper.readValue(new File("output.json"), World.class);
-
-            // Replace the current World instance
-            World.setInstance(loadedWorld);
-
-            // Update the UI to reflect the loaded state
-            update();
-        } catch (Exception ex) {
-            System.out.println("Failed to load the world: " + ex.getMessage());
-        }
+        World w = World.getInstance();
+        w.setView(this);
+        w.load();
+        update();
     }
 }

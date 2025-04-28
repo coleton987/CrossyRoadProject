@@ -32,7 +32,7 @@ public class RoadRow extends Row {
         return newCarChance;
     }
 
-    public void setNewCarChance(int newCarChance) {
+    public void setNewCarChance(double newCarChance) {
         this.newCarChance = newCarChance;
     }
 
@@ -42,6 +42,10 @@ public class RoadRow extends Row {
 
     public void setCars(Car car) {
         this.cars.addFirst(car);
+    }
+
+    public void setCarsList(ArrayList<Car> car) {
+        this.cars = car;
     }
 
     public int getCarDirection() {

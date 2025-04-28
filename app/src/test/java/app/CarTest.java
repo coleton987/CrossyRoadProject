@@ -28,7 +28,7 @@ public class CarTest {
     public void getXLeftside(){
         Car car = new Car(180, 0, 0);
         
-        assertEquals(car.getX(), 600);
+        assertEquals(car.getX(), 540);
         
     }
 

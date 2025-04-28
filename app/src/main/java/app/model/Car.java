@@ -6,6 +6,8 @@ public class Car {
     private double y;
     private double x;
 
+    
+
     public Car(int carDirection, int carSpeed, double y) {
         this.carDirection = carDirection;
         this.carSpeed = carSpeed;
@@ -37,6 +39,10 @@ public class Car {
 
     public void setY(double y) {
         this.y = y;
+    }
+
+    public void setX(double x) {
+        this.x = x;
     }
 
     public double getX() {

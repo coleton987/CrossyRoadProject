@@ -1,6 +1,13 @@
 package app.model;
 
+import java.io.DataInputStream;
+import java.io.DataOutputStream;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
 import java.util.ArrayList;
+
+import javax.management.relation.RoleStatus;
 
 public class World {
 
@@ -81,8 +88,7 @@ public class World {
     }
 
     public boolean isbush(int x, int y) {
-        System.out.println(y + " " + x + " x:" + chickenJockey.getX());
-        System.out.println(gameRow.get(y).getImage()[x]);
+        
         if (gameRow.get(y).getImage()[x] == "/Images/bush.png") {
             return true;
         }
@@ -191,6 +197,98 @@ public class World {
             gameRow.add(row);
         }
 
+    }
+
+    public void save(){
+        try (DataOutputStream writer = new DataOutputStream(new FileOutputStream("output.dat"))) {
+            writer.writeDouble(chickenJockey.getX());
+            writer.writeDouble(chickenJockey.getY());
+            writer.writeUTF(chickenJockey.getImg());
+            writer.writeInt(gameRow.size());
+            for (Row row: gameRow){
+                if (row instanceof GrassRow){
+                    writer.writeUTF("grass");
+                }else{
+                    writer.writeUTF("road");
+                }
+                writer.writeDouble(row.getY());
+                writer.writeDouble(row.getHeight());
+                for (String img: row.getImage()){
+                writer.writeUTF(img);
+                }
+                if (row instanceof RoadRow){
+                    RoadRow roadRow = (RoadRow)row;
+                    writer.writeInt(roadRow.getCarDirection());
+                    writer.writeInt(roadRow.getCarSpeed());
+                    writer.writeDouble(roadRow.getNewCarChance());
+                    writer.writeInt(roadRow.getCars().size());
+                    for (Car car: roadRow.getCars()){
+                        writer.writeInt(roadRow.getCarDirection());
+                        writer.writeInt(roadRow.getCarSpeed());
+                        writer.writeDouble(car.getY() +35);
+                        writer.writeDouble(car.getX());
+                    }
+                }
+            }
+        }catch(Exception e){
+            System.out.println(e);
+        }
+    }
+
+    public void load(){
+        try (var reader = new DataInputStream(new FileInputStream("output.dat"))) {
+            chickenJockey.setX(reader.readDouble());
+            chickenJockey.setY(reader.readDouble());
+            chickenJockey.setImg(reader.readUTF());
+            int numsize = reader.readInt();
+            for (int i = 0; i < numsize; i++){
+                if (reader.readUTF().equals("grass")){
+                    
+                    GrassRow grassRow = new GrassRow(i);
+                    grassRow.setY(reader.readDouble());
+                    grassRow.setHeight(reader.readDouble());
+                    String[] images = new String[9];
+                    for (int j = 0; j < 9; j++){
+                        images[j] = reader.readUTF();
+                    }
+                    grassRow.setImage(images);
+                    gameRow.remove(i);
+                    gameRow.add(i, grassRow);
+
+                }else {
+                    RoadRow roadRow = new RoadRow(i);
+                    roadRow.setY(reader.readDouble());
+                    roadRow.setHeight(reader.readDouble());
+                    String[] images = new String[9];
+                    for (int j = 0; j < 9; j++){
+                        images[j] = reader.readUTF();
+                    }
+                    roadRow.setImage(images);
+                    roadRow.setCarDirection(reader.readInt());
+                    roadRow.setCarSpeed(reader.readInt());
+                    roadRow.setNewCarChance(reader.readDouble());
+                    ArrayList<Car> cars = new ArrayList<>();
+                    int numCars =  reader.readInt();
+                    for (int s = 0; s < numCars; s++){
+                        Car car = new Car(reader.readInt(), reader.readInt(), reader.readDouble());
+                        car.setX(reader.readDouble());
+                        cars.addLast(car);
+                    }
+                    roadRow.setCarsList(cars);
+                    gameRow.remove(i);
+                    gameRow.add(i, roadRow);
+
+                }
+                
+            }
+            
+            
+                
+            } catch (FileNotFoundException e) {
+                System.out.println("There was no data file found.");
+            } catch (Exception  e){
+                System.out.println(e);
+            }
     }
 
     public void setView(Update view) {
