@@ -125,7 +125,7 @@ public class MainWindow implements Update {
             timelinecars.pause();
             timeline.pause();
 
-            Image image = new Image("Images/GameOver.png");
+            Image image = new Image("Images/Game-Over.png");
             ImagePattern carimage = new ImagePattern(image);
             Rectangle rectangle = new Rectangle();
             rectangle.setWidth(450);
