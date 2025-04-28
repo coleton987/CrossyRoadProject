@@ -153,8 +153,9 @@ public class MainWindow implements Update {
                     ex.printStackTrace();
                 }
             });
-            button.setLayoutX(320);
-            button.setLayoutY(400);
+            button.setLayoutX(110);
+            button.setLayoutY(450);
+            button.setMinWidth(500);
             gamePane.getChildren().add(button);
             pauseAction = false;
         }
@@ -246,6 +247,7 @@ public class MainWindow implements Update {
         World w = World.getInstance();
         w.setView(this);
         w.load();
+        gamePane.requestFocus();
         update();
     }
 }
