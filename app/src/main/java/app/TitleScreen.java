@@ -45,8 +45,4 @@ public class TitleScreen {
             e.printStackTrace();
         }
     }
-
-    public static MediaPlayer getMediaPlayer() {
-        return mediaPlayer;
-    }
 }

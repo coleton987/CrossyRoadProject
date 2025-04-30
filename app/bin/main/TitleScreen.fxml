@@ -23,6 +23,10 @@ alignment="TOP_CENTER" prefHeight="400" prefWidth="500"  stylesheets="@MainWindo
     <RadioButton fx:id="cheatButton" text="Cheats" selected="true" />
 
     <HBox spacing="10" alignment="CENTER">
+        <Button text="Leaderboard" onAction="#onLeaderboardClicked" />
+    </HBox>
+
+    <HBox spacing="10" alignment="CENTER">
         <Button text="Start" onAction="#onButtonClicked" />
     </HBox>
 

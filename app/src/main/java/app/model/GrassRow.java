@@ -3,13 +3,8 @@ package app.model;
 import java.util.Random;
 
 public class GrassRow extends Row{
-    private double[] bushProbability = {.50,.30,.10,.07,.05,.07,.10,.30,.50};
+    private double[] bushProbability = {.50,.30,.10,.07,0,.07,.10,.30,.50};
     
-    
-
-
-    
-
 
     Random random = new Random();
     

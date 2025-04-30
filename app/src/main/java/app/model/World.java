@@ -6,8 +6,10 @@ import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Collections;
 
-import javax.management.relation.RoleStatus;
+
 
 public class World {
 
@@ -158,6 +160,29 @@ public class World {
                         || car.checkBorder(chickenJockey.getX()+10, chickenJockey.getY()+65)
                         || car.checkBorder(chickenJockey.getX()+40, chickenJockey.getY()+40)){
                         chickenJockey.setImg("/Images/Dead-Chicken.png");
+                        ArrayList<Integer> leaderboardList = new ArrayList<>();
+                        try (var reader = new DataInputStream(new FileInputStream("Leaderboard.dat"))) {
+                            
+                            leaderboardList.add(reader.readInt());
+                            leaderboardList.add(reader.readInt());
+                            leaderboardList.add(reader.readInt());
+                            leaderboardList.add(reader.readInt());
+                            leaderboardList.add(reader.readInt());
+                            } catch (FileNotFoundException e) {
+                                System.out.println("There was no data file found.");
+                            } catch (Exception  e){
+                                System.out.println(e);
+                            }
+                        try (DataOutputStream writer = new DataOutputStream(new FileOutputStream("Leaderboard.dat"))) {
+                            leaderboardList.add(score);
+                            Collections.sort(leaderboardList, Collections.reverseOrder());
+                            leaderboardList.remove(5);
+                            for (int scores : leaderboardList) {
+                                writer.writeInt(scores);
+                            }
+                        } catch (Exception e) {
+                            // TODO: handle exception
+                        }
                     }
                 }
                     

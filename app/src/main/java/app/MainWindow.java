@@ -1,7 +1,5 @@
 package app;
 
-import java.io.File;
-import java.io.FileReader;
 import java.io.IOException;
 import app.model.Car;
 import app.model.RoadRow;
@@ -30,7 +28,10 @@ import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 import javafx.fxml.FXMLLoader;
+
 import com.fasterxml.jackson.databind.ObjectMapper;
+
+
 import org.json.simple.JSONArray;
 import org.json.simple.parser.JSONParser;
 import javafx.util.Duration;
