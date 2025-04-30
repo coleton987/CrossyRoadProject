@@ -132,37 +132,9 @@ public class World {
             if (row instanceof RoadRow && row != gameRow.get(0)) {
 
                 RoadRow roadRow = (RoadRow) row;
-                double firstCarX = 250;
-                boolean newCarBoolean = true;
-                if (roadRow.getCars().size() > 0 ){
-                    firstCarX = roadRow.getCars().get(0).getX();
-                    if ((roadRow.getCarDirection() == 0 & firstCarX < 170) || (roadRow.getCarDirection() == 180 & firstCarX > 400)){
-                        newCarBoolean = false;
-                    }
-                }
+                makeNewCars(roadRow);
                 
-                if (Math.random() < .05  & newCarBoolean) {
-                    
-                    
-                    roadRow.setCars(new Car(roadRow.getCarDirection(), roadRow.getCarSpeed(), (int) roadRow.getY()));
-                    view.update();
-                }
-                
-                for (Car car : roadRow.getCars()) {
-                    car.updatePosition();
-                        if (!cheatMode){
-                            if (car.checkBorder(chickenJockey.getX()+10, chickenJockey.getY()+15) 
-                                || car.checkBorder(chickenJockey.getX()+70, chickenJockey.getY()+65) 
-                                || car.checkBorder(chickenJockey.getX()+70, chickenJockey.getY()+15) 
-                                || car.checkBorder(chickenJockey.getX()+10, chickenJockey.getY()+65)
-                                || car.checkBorder(chickenJockey.getX()+40, chickenJockey.getY()+40)){
-                                chickenJockey.setImg("/Images/Dead-Chicken.png");
-                            }
-                        }
-                            
-                        
-                    
-                }
+                checkChickenDead(roadRow);
                 int i = 0;
                 while (i < roadRow.getCars().size()){
                     if (roadRow.getCars().get(i).getX() < 0  || roadRow.getCars().get(i).getX() > 540){
@@ -174,6 +146,46 @@ public class World {
             }
         }
         view.update();
+    }
+
+
+
+    private void checkChickenDead(RoadRow roadRow) {
+        for (Car car : roadRow.getCars()) {
+            car.updatePosition();
+                if (!cheatMode){
+                    if (car.checkBorder(chickenJockey.getX()+10, chickenJockey.getY()+15) 
+                        || car.checkBorder(chickenJockey.getX()+70, chickenJockey.getY()+65) 
+                        || car.checkBorder(chickenJockey.getX()+70, chickenJockey.getY()+15) 
+                        || car.checkBorder(chickenJockey.getX()+10, chickenJockey.getY()+65)
+                        || car.checkBorder(chickenJockey.getX()+40, chickenJockey.getY()+40)){
+                        chickenJockey.setImg("/Images/Dead-Chicken.png");
+                    }
+                }
+                    
+                
+            
+        }
+    }
+
+
+
+    private void makeNewCars(RoadRow roadRow) {
+        double firstCarX = 250;
+        boolean newCarBoolean = true;
+        if (roadRow.getCars().size() > 0 ){
+            firstCarX = roadRow.getCars().get(0).getX();
+            if ((roadRow.getCarDirection() == 0 & firstCarX < 170) || (roadRow.getCarDirection() == 180 & firstCarX > 400)){
+                newCarBoolean = false;
+            }
+        }
+        
+        if (Math.random() < .05  & newCarBoolean) {
+            
+            
+            roadRow.setCars(new Car(roadRow.getCarDirection(), roadRow.getCarSpeed(), (int) roadRow.getY()));
+            view.update();
+        }
     }
 
     public void addNewGameRow(int height, boolean start) {
@@ -203,7 +215,7 @@ public class World {
         }
 
     }
-
+    // This method is longer than 30 but there is no easy to read way to break this up
     public void save(){
         try (DataOutputStream writer = new DataOutputStream(new FileOutputStream("output.dat"))) {
             writer.writeDouble(chickenJockey.getX());
@@ -240,6 +252,7 @@ public class World {
         }
     }
 
+    // Same with this one as Save Method Long but it is needed
     public void load(){
         try (var reader = new DataInputStream(new FileInputStream("output.dat"))) {
             chickenJockey.setX(reader.readDouble());
@@ -259,7 +272,6 @@ public class World {
                     grassRow.setImage(images);
                     gameRow.remove(i);
                     gameRow.add(i, grassRow);
-
                 }else {
                     RoadRow roadRow = new RoadRow(i);
                     roadRow.setY(reader.readDouble());
@@ -282,13 +294,8 @@ public class World {
                     roadRow.setCarsList(cars);
                     gameRow.remove(i);
                     gameRow.add(i, roadRow);
-
                 }
-                
             }
-            
-            
-                
             } catch (FileNotFoundException e) {
                 System.out.println("There was no data file found.");
             } catch (Exception  e){
