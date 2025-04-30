@@ -31,13 +31,24 @@
             
             <VBox spacing="10" alignment="CENTER">
                 <!-- Pause Button -->
-                <Button text="Pause" onAction="#onPause" style="-fx-font-size: 14px; -fx-min-width: 100px;" />
+                <Button fx:id="pauseButton" text="Pause" onAction="#onPause" 
+                        style="-fx-font-size: 14px; -fx-min-width: 100px;" />
             </VBox>
 
              <VBox spacing="10" alignment="CENTER">
-                <!-- Pause Button -->
+                <!-- Save and Load -->
                 <Button text="Save" onAction="#onSave" style="-fx-font-size: 14px; -fx-min-width: 100px;" />
                 <Button text="Load" onAction="#onLoad" style="-fx-font-size: 14px; -fx-min-width: 100px;" />
+
+            <!-- Music Controls -->
+                <Button fx:id="musicToggleButton" text="Music: ON" onAction="#toggleMusic" 
+                        style="-fx-font-size: 14px; -fx-min-width: 100px;" />
+                <Slider fx:id="volumeSlider" min="0" max="1" value="0.5" blockIncrement="0.1"
+                        majorTickUnit="0.5" minorTickCount="1" snapToTicks="true"
+                        onMouseReleased="#onVolumeChanged" 
+                        style="-fx-min-width: 100px;"
+                        showTickLabels="true" showTickMarks="true" />
+                
             </VBox>
         </VBox>
     </HBox>

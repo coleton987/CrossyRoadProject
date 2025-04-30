@@ -3,7 +3,6 @@ package app;
 import java.io.File;
 import java.io.FileReader;
 import java.io.IOException;
-
 import app.model.Car;
 import app.model.RoadRow;
 import app.model.Row;
@@ -19,26 +18,58 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.Slider;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 import javafx.fxml.FXMLLoader;
-
 import com.fasterxml.jackson.databind.ObjectMapper;
-
-
 import org.json.simple.JSONArray;
 import org.json.simple.parser.JSONParser;
 import javafx.util.Duration;
 
 public class MainWindow implements Update {
 
+    // __________________________________
+    // MUSIC
+
+    @FXML
+    private Button musicToggleButton;
+   
+    @FXML
+    private Slider volumeSlider;
+    private boolean isMusicPlaying = true;
+
+
+    @FXML
+    private void toggleMusic(ActionEvent event) {
+        if (TitleScreen.getMediaPlayer() != null) {
+            if (isMusicPlaying) {
+                TitleScreen.getMediaPlayer().pause();
+                musicToggleButton.setText("Music: OFF");
+            } else {
+                TitleScreen.getMediaPlayer().play();
+                musicToggleButton.setText("Music: ON");
+            }
+            isMusicPlaying = !isMusicPlaying;
+        }
+        // Ensure game doesn't pause when toggling music
+        gamePane.requestFocus();
+    }
+
+    @FXML
+    private void onVolumeChanged(MouseEvent event) {
+        TitleScreen.getMediaPlayer().setVolume(volumeSlider.getValue());
+    }
+
+    // __________________________________
     @FXML
     VBox mainVbox;
 
@@ -234,17 +265,35 @@ public class MainWindow implements Update {
     }
     
 
+    // @FXML
+    // private void onPause(ActionEvent e) {
+    //     if (pauseAction) {
+    //         timelinecars.pause(); // Pause the car movement timeline
+    //         pauseAction = false;
+    //     } else {
+    //         timelinecars.play(); // Resume the car movement timeline
+    //         pauseAction = true;
+    //     }
+
+    //     // Ensure the pane retains focus for key events
+    //     gamePane.requestFocus();
+    // }
+
     @FXML
     private void onPause(ActionEvent e) {
         if (pauseAction) {
-            timelinecars.pause(); // Pause the car movement timeline
+            timelinecars.pause();
+            timeline.pause();
+            TitleScreen.getMediaPlayer().pause(); // Pause music
+            // pauseButton.setText("Resume"); // Optional: Change button text
             pauseAction = false;
         } else {
-            timelinecars.play(); // Resume the car movement timeline
+            timelinecars.play();
+            timeline.play();
+            TitleScreen.getMediaPlayer().play(); // Resume music
+            // pauseButton.setText("Pause"); // Optional: Change button text back
             pauseAction = true;
         }
-
-        // Ensure the pane retains focus for key events
         gamePane.requestFocus();
     }
 
