@@ -16,6 +16,14 @@ public class ChickenTest {
     }
 
     @Test
+    public void TestgetImg(){
+        Chicken ch = new Chicken();
+        ch.setImg("woo");
+        assertEquals(ch.getImg(), "woo");
+        
+    }
+
+    @Test
     public void getYCords(){
         Chicken ch = new Chicken();
         assertEquals(ch.getYCords(), 6);

@@ -2,6 +2,8 @@ package app;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import java.util.ArrayList;
+
 import org.junit.jupiter.api.Test;
 
 import app.model.Car;
@@ -36,5 +38,12 @@ public class RoadRowTest {
         RoadRow rr = new RoadRow(6);
         rr.setCarSpeed(34);
         assertEquals(rr.getCarSpeed(), 34);
+    }
+
+    @Test
+    public void TestSetCarsList(){
+        RoadRow rr = new RoadRow(6);
+        rr.setCarsList(new ArrayList<>());
+        assertEquals(rr.getCars(), new ArrayList<>());
     }
 }

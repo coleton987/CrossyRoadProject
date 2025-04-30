@@ -38,10 +38,7 @@ public class World {
         return instance;
     }
 
-    // New method to replace the current instance
-    public static void setInstance(World newInstance) {
-        instance = newInstance;
-    }
+    
 
     
     ArrayList<Row> gameRow = new ArrayList<>();
@@ -132,9 +129,10 @@ public class World {
             if (row instanceof RoadRow && row != gameRow.get(0)) {
 
                 RoadRow roadRow = (RoadRow) row;
+                checkChickenDead(roadRow);
                 makeNewCars(roadRow);
                 
-                checkChickenDead(roadRow);
+                
                 int i = 0;
                 while (i < roadRow.getCars().size()){
                     if (roadRow.getCars().get(i).getX() < 0  || roadRow.getCars().get(i).getX() > 540){
@@ -317,6 +315,10 @@ public class World {
 
     public ArrayList<Row> getGameRow() {
         return gameRow;
+    }
+
+    public void setGameRow(ArrayList<Row> row) {
+        gameRow = row;
     }
 
     public Boolean getCheatMode() {

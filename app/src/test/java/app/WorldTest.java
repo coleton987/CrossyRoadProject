@@ -34,6 +34,7 @@ public class WorldTest {
     @Test
     public void worldInitial() {
         world = World.getInstance(); 
+        world.setGameRow(world.getGameRow());
         assertEquals(9, world.getGameRow().size());
     }
 
@@ -140,6 +141,8 @@ public class WorldTest {
     
     @Test
     public void carPosition() {
+        world.setCheatMode(false);
+        world.getCheatMode();
         RoadRow road = new RoadRow(100);
         Car car = new Car(1, 5, 100);
         road.getCars().add(car);
@@ -186,5 +189,27 @@ public class WorldTest {
     public void rowReturns() {
         assertNotNull(world.getGameRow());
         assertTrue(world.getGameRow() instanceof ArrayList);
+    }
+
+    @Test
+    public void TestRemoveOldRow() {
+        World w = World.getInstance();
+        w.setView(fakeView);
+        Row row = w.getGameRow().get(8);
+        w.moveChicken("mapUp");
+        w.moveChicken("mapUp");
+        w.moveChicken("mapUp");
+        w.moveChicken("mapUp");
+        w.moveChicken("mapUp");
+        assertNotEquals(row.getImage(), w.getGameRow().get(8).getImage());
+    }
+
+    @Test
+    public void TestLoadSave() {
+        world.save();
+        var img = world.getGameRow().get(4).getImage()[4];
+        world.reset();
+        world.load();
+        assertEquals(world.getGameRow().get(4).getImage()[4], img);
     }
 }

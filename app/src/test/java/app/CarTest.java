@@ -19,7 +19,7 @@ public class CarTest {
     @Test
     public void getX(){
         Car car = new Car(0, 0, 0);
-        
+        car.setX(0);
         assertEquals(car.getX(), 0);
         
     }
@@ -37,6 +37,15 @@ public class CarTest {
         Car car = new Car(0, 10, 0);
         car.updatePosition();
         assertEquals(car.getX(), 10);
+        
+    }
+
+    @Test
+    public void TestCheckBorder(){
+        Car car = new Car(0, 10, 0);
+        car.setX(5);
+        car.setY(50);
+        assertEquals(car.checkBorder(40, 120), true);
         
     }
 }
