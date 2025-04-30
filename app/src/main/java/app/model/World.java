@@ -48,8 +48,12 @@ public class World {
 
     
     private Update view;
+    private Boolean cheatMode;
 
     
+    
+
+
     Chicken chickenJockey = new Chicken();
 
     // SCORE FEATURE
@@ -146,7 +150,7 @@ public class World {
                 
                 for (Car car : roadRow.getCars()) {
                     car.updatePosition();
-                        
+                        if (!cheatMode){
                             if (car.checkBorder(chickenJockey.getX()+10, chickenJockey.getY()+15) 
                                 || car.checkBorder(chickenJockey.getX()+70, chickenJockey.getY()+65) 
                                 || car.checkBorder(chickenJockey.getX()+70, chickenJockey.getY()+15) 
@@ -154,6 +158,7 @@ public class World {
                                 || car.checkBorder(chickenJockey.getX()+40, chickenJockey.getY()+40)){
                                 chickenJockey.setImg("/Images/Dead-Chicken.png");
                             }
+                        }
                             
                         
                     
@@ -305,5 +310,13 @@ public class World {
 
     public ArrayList<Row> getGameRow() {
         return gameRow;
+    }
+
+    public Boolean getCheatMode() {
+        return cheatMode;
+    }
+
+    public void setCheatMode(Boolean cheatMode) {
+        this.cheatMode = cheatMode;
     }
 }

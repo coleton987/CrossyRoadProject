@@ -54,10 +54,12 @@ public class MainWindow implements Update {
     Boolean working = false;
     boolean pauseAction = true;
 
-    public void initialize() {
+    public void initialize(boolean cheatMode) {
         // make pane
         World.getInstance().setView(this);
         World w = World.getInstance();
+        
+        w.setCheatMode(cheatMode);
         pane.getChildren().add(gamePane);
         pane.setFocusTraversable(true);
         pane.setOnKeyPressed(e -> handleButtonPress(e));
@@ -154,8 +156,9 @@ public class MainWindow implements Update {
                 }
             });
             button.setLayoutX(110);
-            button.setLayoutY(450);
+            button.setLayoutY(480);
             button.setMinWidth(500);
+            button.setMinHeight(60);
             gamePane.getChildren().add(button);
             pauseAction = false;
         }
