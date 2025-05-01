@@ -49,4 +49,20 @@ public class TitleScreen {
     public static MediaPlayer getMediaPlayer() {
         return mediaPlayer;
     }
+
+    @FXML
+    void onLeaderboardClicked(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/Leaderboard.fxml"));
+            Parent gameRoot = loader.load();
+            
+            
+            Stage stage = new Stage();
+            stage.setScene(new Scene(gameRoot));
+            stage.show();
+            
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
 }
