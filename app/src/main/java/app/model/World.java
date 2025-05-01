@@ -150,7 +150,7 @@ public class World {
 
 
 
-    private void checkChickenDead(RoadRow roadRow) {
+    public void checkChickenDead(RoadRow roadRow) {
         for (Car car : roadRow.getCars()) {
             car.updatePosition();
                 if (!cheatMode){

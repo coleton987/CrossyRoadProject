@@ -136,7 +136,18 @@ public class WorldTest {
     
     }
 
-    
+    @Test
+    public void leaderboardStore() {
+        world.getChickenJockey().setX(50);
+        world.getChickenJockey().setY(50);
+        RoadRow roadRow = new RoadRow(0);
+        Car car = new Car(0, 0, 20);
+        car.setX(10);
+        roadRow.setCars(car);
+        world.setCheatMode(false);
+        world.checkChickenDead(roadRow);
+        assertEquals(world.getChickenJockey().getImg(), "/Images/Dead-Chicken.png");
+    }
 
     
     @Test

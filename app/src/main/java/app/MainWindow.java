@@ -284,13 +284,13 @@ public class MainWindow implements Update {
     private void onPause(ActionEvent e) {
         if (pauseAction) {
             timelinecars.pause();
-            timeline.pause();
+            
             TitleScreen.getMediaPlayer().pause(); // Pause music
             // pauseButton.setText("Resume"); // Optional: Change button text
             pauseAction = false;
         } else {
             timelinecars.play();
-            timeline.play();
+            
             TitleScreen.getMediaPlayer().play(); // Resume music
             // pauseButton.setText("Pause"); // Optional: Change button text back
             pauseAction = true;
