@@ -47,3 +47,4 @@ When your game ends, your final score is recorded. Try to beat your previous bes
 ---
 
 Enjoy the game — and good luck crossing the road!
+
